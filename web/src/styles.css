@@ -1,0 +1,263 @@
+:root {
+  --bg: #0e0e14;
+  --panel: #16161f;
+  --panel-2: #1b1b24;
+  --border: #2a2a35;
+  --text: #e6e6ef;
+  --muted: #8a8a9a;
+  --accent: #7c5cff;
+  --accent-2: #37d0a0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ---- top bar ---- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 16px;
+  height: 52px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex: 0 0 auto;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.brand-mark {
+  color: var(--accent);
+  font-size: 16px;
+}
+.brand-name {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.brand-sub {
+  color: var(--muted);
+  font-size: 12px;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+}
+.tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.tab:hover {
+  color: var(--text);
+  background: var(--panel-2);
+}
+.tab.active {
+  color: var(--text);
+  background: var(--panel-2);
+  border-color: var(--border);
+}
+.endpoint {
+  margin-left: auto;
+  color: var(--muted);
+  text-decoration: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+.endpoint:hover {
+  color: var(--accent);
+}
+
+.content {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ---- messages ---- */
+.pane-message {
+  padding: 48px;
+  color: var(--muted);
+}
+.pane-message.error h3 {
+  color: #ff6b6b;
+}
+.pane-message .hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---- schema graph ---- */
+.graph-wrap {
+  display: flex;
+  height: 100%;
+}
+.graph-sidebar {
+  width: 230px;
+  flex: 0 0 auto;
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+  padding: 14px;
+  overflow-y: auto;
+}
+.graph-sidebar h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+}
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 12px;
+}
+.type-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.type-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.type-list li:hover {
+  background: var(--panel-2);
+}
+.type-list li.active {
+  background: rgba(124, 92, 255, 0.16);
+  color: #fff;
+}
+.type-list .count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3a3a48;
+}
+.dot.query {
+  background: var(--accent);
+}
+.clear-btn {
+  margin-top: 12px;
+  width: 100%;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 7px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.graph-canvas {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---- custom graph node ---- */
+.gnode {
+  width: 240px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.gnode.hl {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 6px 18px rgba(124, 92, 255, 0.25);
+}
+.gnode.query .gnode-title {
+  background: linear-gradient(90deg, rgba(124, 92, 255, 0.4), rgba(124, 92, 255, 0.12));
+}
+.gnode-title {
+  padding: 8px 12px;
+  font-weight: 700;
+  background: linear-gradient(90deg, rgba(55, 208, 160, 0.22), rgba(55, 208, 160, 0.05));
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gnode-kind {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.gnode-fields {
+  padding: 4px 0;
+}
+.gnode-field {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 12px;
+  height: 22px;
+  align-items: center;
+}
+.gf-name {
+  color: var(--text);
+}
+.gf-type {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+.gf-type.scalar {
+  color: var(--muted);
+}
+.gf-type.ref {
+  color: var(--accent-2);
+}
+.gnode-handle {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border: none;
+}
+
+/* ---- graphiql host ---- */
+.graphiql-host {
+  height: 100%;
+}
+.graphiql-host .graphiql-container {
+  height: 100%;
+}
